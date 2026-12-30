@@ -1,6 +1,6 @@
 storage:
   type: postgres
-  path: "${DATABASE_URL}"
+  path: "${DATABASE_URL}?sslmode=disable"
   caching: true
 web:
   port: 8080
