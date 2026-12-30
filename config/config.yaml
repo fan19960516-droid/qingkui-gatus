@@ -1,0 +1,45 @@
+storage:
+  type: postgres
+  path: "${DATABASE_URL}"
+  caching: true
+web:
+  port: 8080
+security:
+  basic:
+    username: "qingkui"
+    password-bcrypt-base64: "${GATUS_PASSWORD_BCRYPT_BASE64}"
+ui:
+  title: "青葵值班监控"
+  header: "青葵值班监控"
+  description: "Fan.JH 的机器与服务状态"
+endpoints:
+  - name: qingdao-ssh
+    group: machines
+    url: "tcp://${QINGDAO_IP}:22"
+    interval: 5m
+    conditions:
+      - "[CONNECTED] == true"
+  - name: qingdao-gt-relay
+    group: machines
+    url: "tcp://${QINGDAO_IP}:33055"
+    interval: 5m
+    conditions:
+      - "[CONNECTED] == true"
+  - name: deployvera
+    group: services
+    url: "https://deployvera.com"
+    interval: 5m
+    conditions:
+      - "[STATUS] == 200"
+      - "[CERTIFICATE_EXPIRATION] > 48h"
+external-endpoints:
+  - name: unicom
+    group: machines
+    token: "${HEARTBEAT_TOKEN_UNICOM}"
+    heartbeat:
+      interval: 15m
+  - name: tianyi
+    group: machines
+    token: "${HEARTBEAT_TOKEN_TIANYI}"
+    heartbeat:
+      interval: 15m
