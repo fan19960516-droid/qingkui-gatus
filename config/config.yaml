@@ -25,12 +25,6 @@ endpoints:
     interval: 5m
     conditions:
       - "[CONNECTED] == true"
-  - name: deployvera
-    group: services
-    url: "https://deployvera.com"
-    interval: 5m
-    conditions:
-      - "[STATUS] == 200"
 external-endpoints:
   - name: unicom
     group: machines
