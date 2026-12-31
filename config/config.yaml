@@ -31,15 +31,9 @@ endpoints:
     interval: 5m
     conditions:
       - "[STATUS] == 200"
-      - "[CERTIFICATE_EXPIRATION] > 48h"
 external-endpoints:
   - name: unicom
     group: machines
     token: "${HEARTBEAT_TOKEN_UNICOM}"
-    heartbeat:
-      interval: 15m
-  - name: tianyi
-    group: machines
-    token: "${HEARTBEAT_TOKEN_TIANYI}"
     heartbeat:
       interval: 15m
